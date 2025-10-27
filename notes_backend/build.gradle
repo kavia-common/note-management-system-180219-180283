@@ -1,5 +1,6 @@
 plugins {
 	id 'java'
+	id 'checkstyle'
 	id 'org.springframework.boot' version '3.4.8'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -26,6 +27,17 @@ dependencies {
 	runtimeOnly 'com.h2database:h2'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+checkstyle {
+	toolVersion = '10.12.4'
+	// Be lenient for CI default run; do not fail build on violations
+	ignoreFailures = true
+	config = resources.text.fromFile('config/checkstyle/checkstyle.xml')
+}
+
+tasks.named('check') {
+	dependsOn 'checkstyleMain', 'checkstyleTest'
 }
 
 tasks.named('test') {
